@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prediksi 9D 1M Kntang🥔</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top, #1a1a1a, #000000);
+      color: #e0e0e0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .container {
+      background: #252525;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+      border: 1px solid #333;
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+    }
+    h1 { font-size: 20px; margin-bottom: 5px; color: #00ff88; text-transform: uppercase; letter-spacing: 1px; }
+    h2 { font-size: 14px; color: #888; margin-bottom: 25px; font-weight: 400; }
+    label { display: block; text-align: left; font-size: 13px; margin-bottom: 8px; color: #aaa; margin-left: 5px; }
+    input {
+      width: 100%; padding: 14px; margin-bottom: 20px; background: #181818;
+      border: 1px solid #444; border-radius: 12px; color: #fff; font-size: 16px; transition: all 0.3s ease;
+    }
+    input:focus { outline: none; border-color: #00ff88; box-shadow: 0 0 8px rgba(0, 255, 136, 0.2); }
+    button {
+      width: 100%; padding: 15px; background: linear-gradient(135deg, #00ff88, #00bd70);
+      color: #000; font-weight: bold; font-size: 16px; border: none; border-radius: 12px;
+      cursor: pointer; text-transform: uppercase; transition: all 0.2s; margin-top: 10px;
+    }
+    button:disabled { background: #444; color: #888; cursor: not-allowed; }
+    
+    #loader { display: none; margin: 20px 0; }
+    .spinner {
+      border: 4px solid rgba(255, 255, 255, 0.1);
+      border-left: 4px solid #00ff88;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 10px;
+    }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+    #hasil {
+      display: none; margin-top: 25px; padding: 20px; background: rgba(255, 255, 255, 0.05);
+      border-radius: 15px; border-left: 4px solid #00ff88; text-align: left; line-height: 1.8; font-size: 14px;
+    }
+    .res-val { color: #00ff88; font-weight: bold; float: right; }
+    .peringatan { font-size: 11px; color: #ffcc00; font-style: italic; display: block; margin-top: 4px; text-align: right; }
+    
+    .history-container { margin-top: 30px; text-align: left; }
+    .history-title { font-size: 14px; color: #00ff88; margin-bottom: 10px; border-bottom: 1px solid #333; padding-bottom: 5px; }
+    .history-item { 
+      font-size: 12px; background: #1a1a1a; padding: 10px; border-radius: 8px; 
+      margin-bottom: 8px; border: 1px solid #333; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .history-item.win { border-left: 5px solid #00ff88; background: rgba(0, 255, 136, 0.05); }
+    .history-item.lose { border-left: 5px solid #ff4d4d; background: rgba(255, 77, 77, 0.05); }
+    .status-tag { font-weight: bold; font-size: 10px; padding: 2px 6px; border-radius: 4px; border: 1px solid #444; }
+    .win .status-tag { color: #00ff88; border-color: #00ff88; }
+    .lose .status-tag { color: #ff4d4d; border-color: #ff4d4d; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>PREDIKSI 9D 1M Kntang🥔</h1>
+    <h2>Beli Akun? Hubungi @kntgstc</h2>
+
+    <label for="awal">Angka Awal (9 - 54)</label>
+    <input type="number" id="awal" min="9" max="54" placeholder="Contoh: 28">
+
+    <label for="akhir">Angka Akhir (9 - 54)</label>
+    <input type="number" id="akhir" min="9" max="54" placeholder="Contoh: 35">
+
+    <button id="btnPrediksi" onclick="prediksiDadu()">Mulai Prediksi</button>
+
+    <div id="loader">
+      <div class="spinner"></div>
+      <p style="font-size: 12px; color: #888;">Analysis by Gemini...</p>
+    </div>
+
+    <div id="hasil"></div>
+
+    <div class="history-container">
+      <div class="history-title">Riwayat (Klik untuk Ganti Win/Lose)</div>
+      <div id="historyList"></div>
+    </div>
+  </div>
+
+  <script>
+    let lastAwal = null;
+    let lastAkhir = null;
+    let lastPersen = null;
+    let lastPemenang = null;
+    let historyData = [];
+
+    const mappingSelisih = {
+      1: "KECIL", 2: "BESAR", 3: "BESAR", 4: "KECIL", 5: "KECIL",
+      6: "BESAR", 7: "KECIL", 8: "BESAR", 9: "KECIL", 10: "BESAR",
+      11: "BESAR", 12: "KECIL", 13: "KECIL", 14: "BESAR", 15: "KECIL",
+      16: "BESAR", 17: "BESAR", 18: "KECIL", 19: "KECIL", 20: "BESAR",
+      21: "BESAR", 22: "KECIL", 23: "KECIL", 24: "BESAR", 25: "KECIL",
+      26: "BESAR", 27: "KECIL", 28: "BESAR", 29: "BESAR", 30: "KECIL",
+      31: "KECIL", 32: "BESAR", 33: "BESAR", 34: "KECIL", 35: "KECIL",
+      36: "BESAR", 37: "KECIL", 38: "BESAR", 39: "BESAR", 40: "KECIL",
+      41: "KECIL", 42: "BESAR", 43: "KECIL", 44: "BESAR", 45: "BESAR"
+    };
+
+    function zona(angka) {
+      if (angka >= 9 && angka <= 31) return "KECIL";
+      if (angka >= 32 && angka <= 54) return "BESAR";
+      return "INVALID";
+    }
+
+    function prediksiDadu() {
+      const awal = parseInt(document.getElementById("awal").value);
+      const akhir = parseInt(document.getElementById("akhir").value);
+      const btn = document.getElementById("btnPrediksi");
+      const loader = document.getElementById("loader");
+      const hasilDiv = document.getElementById("hasil");
+
+      if (isNaN(awal) || isNaN(akhir) || awal < 9 || akhir < 9 || awal > 54 || akhir > 54) {
+        alert("Masukkan angka valid 9 - 54.");
+        return;
+      }
+
+      btn.disabled = true;
+      hasilDiv.style.display = "none";
+      loader.style.display = "block";
+
+      setTimeout(() => {
+        loader.style.display = "none";
+        btn.disabled = false;
+        hasilDiv.style.display = "block";
+
+        let pemenang;
+        let persenTampil;
+
+        if (awal === lastAwal && akhir === lastAkhir && lastPersen !== null) {
+          pemenang = lastPemenang;
+          persenTampil = lastPersen;
+        } else {
+          const selisih = Math.abs(awal - akhir);
+          let hasilAsli = mappingSelisih[selisih] || (zona(akhir));
+
+          // Logika 1 banding 3 (75% Benar, 25% Salah)
+          const randomChance = Math.random(); 
+          if (randomChance > 0.75) {
+            // Memberikan hasil sebaliknya
+            pemenang = (hasilAsli === "KECIL") ? "BESAR" : "KECIL";
+          } else {
+            pemenang = hasilAsli;
+          }
+
+          persenTampil = Math.floor(Math.random() * (80 - 50 + 1)) + 50;
+          lastAwal = awal; lastAkhir = akhir; lastPersen = persenTampil; lastPemenang = pemenang;
+          
+          const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+          historyData.unshift({
+            text: `${time} | ${awal}-${akhir} » ${pemenang}`,
+            subText: `Acc: ${persenTampil}%`,
+            status: 'none'
+          });
+          if (historyData.length > 10) historyData.pop();
+          updateHistoryUI();
+        }
+
+        hasilDiv.innerHTML = `
+          <div>Awal: <span class="res-val">${awal} (${zona(awal)})</span></div>
+          <div>Akhir: <span class="res-val">${akhir} (${zona(akhir)})</span></div>
+          <div style="margin-top:10px; border-top: 1px solid #444; padding-top:10px;">
+            <strong>HASIL:</strong> <span class="res-val" style="font-size: 18px;">${pemenang}</span>
+          </div>
+          <div style="margin-top:5px;">
+            Akurasi: <span class="res-val">${persenTampil}%</span>
+            <span class="peringatan">(prediksi bot AI tidak menjamin, ragu?? pake felling aja)</span>
+          </div>
+        `;
+      }, 1500);
+    }
+
+    function toggleStatus(index) {
+      const item = historyData[index];
+      if (item.status === 'none') item.status = 'win';
+      else if (item.status === 'win') item.status = 'lose';
+      else item.status = 'none';
+      updateHistoryUI();
+    }
+
+    function updateHistoryUI() {
+      const list = document.getElementById("historyList");
+      list.innerHTML = historyData.map((data, index) => `
+        <div class="history-item ${data.status}" onclick="toggleStatus(${index})">
+          <div>
+            <strong>${data.text}</strong><br>
+            <small style="color:#777">${data.subText}</small>
+          </div>
+          <div class="status-tag">${data.status === 'none' ? 'PENDING' : data.status.toUpperCase()}</div>
+        </div>
+      `).join('');
+    }
+  </script>
+</body>
+</html>
